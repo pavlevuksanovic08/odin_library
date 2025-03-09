@@ -15,18 +15,20 @@ const readBtns = document.querySelectorAll(".readBtn");
 const bookAttributes = ["title", "author", "genre", "numberOfPages", "year"];
 
 //BOOK object
-function Book(title, author, genre, numberOfPages, year) {
-    this.title = title;
-    this.author = author;
-    this.genre = genre;
-    this.numberOfPages = numberOfPages;
-    this.year = year;
-    this.read = false;
+class Book {
+    constructor(title, author, genre, numberOfPages, year) {
+        this.title = title;
+        this.author = author;
+        this.genre = genre;
+        this.numberOfPages = numberOfPages;
+        this.year = year;
+        this.read = false;
+    }
+    toggleRead() {
+        this.read = !this.read;
+    }
 }
 
-Book.prototype.toggleRead = function() {
-    this.read = !this.read;
-}
 
 //function that creates book object and stores it in library
 function addBookToLibrary(title, author, genre, numberOfPages, year) {
@@ -102,7 +104,7 @@ function displayLibrary() {
 
 readBtns.forEach((readBtn) => {
     readBtn.addEventListener("click", () => {
-        Book.toogleRead()
+        Book.toggleRead();
     });
 });
 
