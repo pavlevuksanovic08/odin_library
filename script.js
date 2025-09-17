@@ -3,11 +3,12 @@ let myLibrary = [];
 //DOM Elements from HTML document
 let table = document.querySelector("table");
 const dialog = document.querySelector("dialog");
+const form = dialog.querySelector("form");
 const showButton = document.querySelector(".newBookBtn button");
 const confirmBtn = dialog.querySelector("#confirmBtn");
 const cancelBtn = dialog.querySelector("#cancelBtn")
-const titleInput = dialog.querySelector(".titleInput");
-const authorInput = dialog.querySelector(".authorInput");
+const titleInput = dialog.querySelector("#titleInput");
+const authorInput = dialog.querySelector("#authorInput");
 const genreInput = dialog.querySelector(".genreInput");
 const nopInput = dialog.querySelector(".nopInput");
 const yearInput = dialog.querySelector(".yearInput");
@@ -98,7 +99,6 @@ function displayLibrary() {
         row.appendChild(rand);
         tbody.appendChild(row);
     }
-
     table.appendChild(tbody);
 }
 
@@ -129,24 +129,39 @@ cancelBtn.addEventListener("click", () => {
 });
 
 //Creates new book based on user's inputs
-confirmBtn.addEventListener("click", (event) => {
+form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (titleInput.validity.valueMissing) {
+        titleInput.setCustomValidity("The book title must be filled.");
+    } else {
+        titleInput.setCustomValidity("");       
+    }
 
-    const title = titleInput.value;
-    const author = authorInput.value;
-    const genre = genreInput.value;
-    const nop = nopInput.value;
-    const year = yearInput.value;
+    if (authorInput.validity.valueMissing) {
+        authorInput.setCustomValidity("The author name must be filled."); 
+    } else {
+        authorInput.setCustomValidity("");
+    }
 
-    addBookToLibrary(title, author, genre, nop, year);
+    if (!form.checkValidity()) {
+        titleInput.reportValidity();
+        authorInput.reportValidity();
+    } else {
+        const title = titleInput.value;
+        const author = authorInput.value;
+        const genre = genreInput.value;
+        const nop = nopInput.value;
+        const year = yearInput.value;
+        addBookToLibrary(title, author, genre, nop, year);
+        titleInput.value = "";
+        authorInput.value = "";
+        genreInput.value = "";
+        nopInput.value = "";
+        yearInput.value = "";
+        dialog.close();
+        displayLibrary();
+    }
+    
 
-    titleInput.value = "";
-    authorInput.value = "";
-    genreInput.value = "";
-    nopInput.value = "";
-    yearInput.value = "";
-
-    dialog.close();
-
-    displayLibrary();
+    
 });

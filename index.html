@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="styles.css" rel="stylesheet" type="text/css">
+    <script src="script.js" defer></script>
     <title>Document</title>
 </head>
 <body>
@@ -25,14 +26,14 @@
         </tbody>
     </table>
     <dialog id="dialog">
-        <form method="dialog">
+        <form novalidate>
 
             <h2>NEW BOOK</h2>
 
             <label>Title:</label>
-            <input class="titleInput" type="text">
+            <input id="titleInput" type="text" required>
             <label>Author:</label>
-            <input class="authorInput" type="text">
+            <input id="authorInput" type="text" required>
             <label>Genre:</label>
             <input class="genreInput" type="text">
             <label>Number of pages:</label>
@@ -42,7 +43,7 @@
             
             <div class="dialogBtns">
                 <button id="cancelBtn" value="cancel" formmethod="dialog">Cancel</button>
-                <button id="confirmBtn" value="defalut">Confirm</button>
+                <button id="confirmBtn" value="defalut" type="submit">Confirm</button>
             </div>
 
         </form>
@@ -50,6 +51,5 @@
     <div class="newBookBtn">
         <button>New Book</button>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
